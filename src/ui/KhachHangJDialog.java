@@ -334,6 +334,14 @@ public class KhachHangJDialog extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(rootPane, "Bạn chưa chọn ngày sinh");
             return;
         }
+        Date NgayTao = dateNgaySinh.getDate();
+
+        Date today = new Date();
+        if (NgayTao.after(today)) {
+            JOptionPane.showMessageDialog(this, "vui lòng nhập lại ngày sinh không được là tương lai");
+            dateNgaySinh.setDate(null);
+            return;
+        }
         String TenKhachHang = txtTenKhachHang.getText();
         boolean GioiTinh = rdoNam.isSelected();
         Date NgaySinh = dateNgaySinh.getDate();
@@ -352,7 +360,7 @@ public class KhachHangJDialog extends javax.swing.JDialog {
             return;
         } else {
             JOptionPane.showMessageDialog(rootPane, "Thêm thất bại");
-            
+
             return;
         }
 
@@ -395,7 +403,7 @@ public class KhachHangJDialog extends javax.swing.JDialog {
 
     private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
 
-           int row = tblKhachHang.getSelectedRow();
+        int row = tblKhachHang.getSelectedRow();
         if (row < 0) {
             JOptionPane.showMessageDialog(this, "Vui lòng chọn khách hàng để sửa");
             return;
@@ -406,17 +414,30 @@ public class KhachHangJDialog extends javax.swing.JDialog {
         boolean gioiTinh = rdoNam.isSelected();
         Date ngaySinh = dateNgaySinh.getDate();
         String sdt = txtSDT.getText();
+        Date NgayTao = dateNgaySinh.getDate();
 
+        Date today = new Date();
+        if (NgayTao.after(today)) {
+            JOptionPane.showMessageDialog(this, "vui lòng nhập lại ngày sinh không được là tương lai");
+            dateNgaySinh.setDate(null);
+            return;
+        }
         KhachHang khachHang = new KhachHang(id, ten, gioiTinh, ngaySinh, sdt);
         int ketQua = KhachHangDAO.UpdateKhachHang(khachHang);
         if (ketQua > 0) {
             JOptionPane.showMessageDialog(rootPane, "Sửa thành công");
+            dateNgaySinh.setDate(null);  // Xóa giá trị ngày đã chọn
+            txtTenKhachHang.setText("");
+            buttonGroup1.clearSelection();
+
+            txtSDT.setText("");
+            tblKhachHang.clearSelection();
             readKhachHang();
         } else {
             JOptionPane.showMessageDialog(rootPane, "Sửa  thất bại");
         }
         return;
-    
+
     }//GEN-LAST:event_btnSuaActionPerformed
 
     private void tblKhachHangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblKhachHangMouseClicked

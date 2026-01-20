@@ -17,20 +17,15 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Set;
+
 import javax.swing.JButton;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
-import javax.swing.Timer;
 import utils.Auth;
-import java.sql.Time;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.sql.Timestamp;
-import java.time.temporal.ChronoUnit;
+
 
 /**
  *
@@ -47,11 +42,14 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
     private static boolean runtime = true;
     // cập nhật giao diện liên tục mà không làm đơ chương trình
     // luồng chạy //với ctrinh chính
-    private int gio = 0, phut = 0, giay = 0;
+  //  private int gio = 0, phut = 0, giay = 0;
     private Thread t;
-
+    // tạo nơi lưu tạm trạng thái bàn
+private static Set<Integer> banDong = new HashSet<>();
     public BanJPanel() {
         initComponents();
+        Color Blue = Color.decode("#3ABEF9");
+        setBackground(Blue);
         readAllBan();
         t = new Thread(this);
         t.start(); // gọi hàm run mỗi 2s lại reset
@@ -76,6 +74,8 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
         jLabel2 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         btnQuanLyBan = new javax.swing.JButton();
+
+        jPanel5.setBackground(new java.awt.Color(51, 153, 255));
 
         javax.swing.GroupLayout pnlChinhLayout = new javax.swing.GroupLayout(pnlChinh);
         pnlChinh.setLayout(pnlChinhLayout);
@@ -207,7 +207,7 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
     private void btnQuanLyBanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuanLyBanActionPerformed
         if (Auth.user.isVaiTro()) {
 
-            ThemBanJDialog themBan = new ThemBanJDialog(new javax.swing.JFrame(), true);
+            ThemBanJDialog themBan = new ThemBanJDialog(new javax.swing.JFrame(), true, this);
             themBan.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "bạn không có quyền sử dụng chức năng này");
@@ -258,7 +258,7 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
                             ban.setID(Banlst.get(i).getID());
                             ban.setTrangThai(false);
                             // create thueban
-                           
+
                             hoaDon = ThanhToanDAO.readHoaDon(Banlst.get(i).getID());
                             ChiTietHoaDon hdct = new ChiTietHoaDon();
                             Ban bann = BanDAO.getBanByID(Banlst.get(i).getID());
@@ -268,9 +268,9 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
                             hdct.setSoLuong(1);
                             hdct.setThanhTien(0);
                             hdct.setIDDichVu(1);
-                          //  HoaDon hoadon = HoaDonDAO.readIDHD(Banlst.get(i).getID());
-                           int IdHD = hoaDon.getId();
-                           
+                            //  HoaDon hoadon = HoaDonDAO.readIDHD(Banlst.get(i).getID());
+                            int IdHD = hoaDon.getId();
+
                             hdct.setIDHoaDon(IdHD);
 
                             // Thêm vào DB
@@ -331,6 +331,7 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
         for (int i = 0; i < Banlst.size(); i++) {
             // tạo nút theo thứ tự trong csdl
             btn[i] = TaoButton(Banlst.get(i).getID() + "");
+            // btn[i].setActionCommand(String.valueOf(Banlst.get(i).getID())); // để mở bàn
             // set kích thước nút
             btn[i].setPreferredSize(new Dimension(200, 100));
             // nhúng icon vào nút
@@ -345,11 +346,36 @@ public class BanJPanel extends javax.swing.JPanel implements ActionListener, Run
             // set thêm giờ chơi
             // sử dụng timer để cập nhật giờ phút giây
 
+             if (banDong.contains(Banlst.get(i).getID())) {
+            btn[i].setEnabled(false);
+        }
+           
             btn[i].setText(Banlst.get(i).getID() + "");
             // set text nằm giưa icon
             btn[i].setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
             pnlChinh.add(btn[i]);
         }
     }
+public void dongBanTheoID(int idBan) {
+    for (int i = 0; i < Banlst.size(); i++) {
+        if (Banlst.get(i).getID() == idBan) {
+            banDong.add(idBan); 
+          //  setBackground(Color.GRAY);
+           // btn[i].setEnabled(false); // disable nút
+            JOptionPane.showMessageDialog(this, "Bàn " + idBan + " đã đóng!");
+            break;
+        }
+    }
+}
+public void moBanTheoID(int idBan) {
+    for (int i = 0; i < Banlst.size(); i++) {
+        if (Banlst.get(i).getID() == idBan) {
+            banDong.remove(idBan);
+            btn[i].setEnabled(true); // enable nút lại
+            JOptionPane.showMessageDialog(this, "Bàn " + idBan + " đã mở lại!");
+            break;
+        }
+    }
+}
 
 }

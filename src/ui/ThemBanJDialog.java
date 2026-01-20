@@ -6,6 +6,8 @@ package ui;
 
 import DAO.BanDAO;
 import Entity.Ban;
+import java.awt.Color;
+import java.awt.Frame;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -15,28 +17,32 @@ import javax.swing.table.DefaultTableModel;
  * @author ADMIN
  */
 public class ThemBanJDialog extends javax.swing.JDialog {
-
+private BanJPanel banPanel;
     /**
      * Creates new form ThemBanJDialog
      */
-    public ThemBanJDialog(java.awt.Frame parent, boolean modal) {
+    public ThemBanJDialog(Frame parent, boolean modal, BanJPanel banPanel) {
         super(parent, modal);
+        Color Blue = Color.decode("#3ABEF9");
+        getContentPane().setBackground(Blue);
         initComponents();
         readallBan();
+        this.banPanel = banPanel;
     }
-    public void readallBan(){
-    List<Ban> Banlst = BanDAO.getAllBan();
-    DefaultTableModel tblkhachhang = (DefaultTableModel)
-            this.tblkhachang.getModel();
-    tblkhachhang.setRowCount(0);
+
+    public void readallBan() {
+        List<Ban> Banlst = BanDAO.getAllBan();
+        DefaultTableModel tblkhachhang = (DefaultTableModel) this.tblkhachang.getModel();
+        tblkhachhang.setRowCount(0);
         for (Ban ban : Banlst) {
             tblkhachhang.addRow(new Object[]{
-            ban.getID(),
+                ban.getID(),
                 ban.isTrangThai() ? "Bàn Trống" : " Bàn Đang Sử Dụng",
                 ban.getGia()
             });
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -57,6 +63,8 @@ public class ThemBanJDialog extends javax.swing.JDialog {
         jLabel3 = new javax.swing.JLabel();
         rdoBanTrong = new javax.swing.JRadioButton();
         rdoBanSD = new javax.swing.JRadioButton();
+        btnSua = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -85,7 +93,7 @@ public class ThemBanJDialog extends javax.swing.JDialog {
             }
         });
 
-        btnXoa.setText("Xóa");
+        btnXoa.setText("Đóng Bàn");
         btnXoa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnXoaActionPerformed(evt);
@@ -104,16 +112,24 @@ public class ThemBanJDialog extends javax.swing.JDialog {
         buttonGroup1.add(rdoBanSD);
         rdoBanSD.setText("Bàn Đang Sử Dụng");
 
+        btnSua.setText("Sửa");
+        btnSua.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSuaActionPerformed(evt);
+            }
+        });
+
+        jButton1.setText("Mở Bàn");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(78, 78, 78)
-                .addComponent(btnThem)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnXoa)
-                .addGap(90, 90, 90))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -124,15 +140,26 @@ public class ThemBanJDialog extends javax.swing.JDialog {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 436, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(60, 60, 60)
-                                .addComponent(txtGia, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel2)
                                 .addGap(28, 28, 28)
                                 .addComponent(rdoBanTrong, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(66, 66, 66)
-                                .addComponent(rdoBanSD)))))
+                                .addComponent(rdoBanSD))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(btnThem)
+                                        .addGap(30, 30, 30)
+                                        .addComponent(btnSua)
+                                        .addGap(42, 42, 42)
+                                        .addComponent(btnXoa)
+                                        .addGap(25, 25, 25))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(60, 60, 60)
+                                        .addComponent(txtGia, javax.swing.GroupLayout.PREFERRED_SIZE, 242, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(8, 8, 8)
+                                .addComponent(jButton1)))))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -158,7 +185,9 @@ public class ThemBanJDialog extends javax.swing.JDialog {
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnXoa)
-                    .addComponent(btnThem))
+                    .addComponent(btnThem)
+                    .addComponent(btnSua)
+                    .addComponent(jButton1))
                 .addGap(27, 27, 27))
         );
 
@@ -166,27 +195,26 @@ public class ThemBanJDialog extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnThemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThemActionPerformed
-       boolean TrangThai =rdoBanTrong.isSelected();
-       double gia = Double.parseDouble(txtGia.getText());
-       if(!rdoBanSD.isSelected() && !rdoBanTrong.isSelected()){
-           JOptionPane.showMessageDialog(this, "vui lòng điền trạng thái của bàn");
-           return;
-       }
-       if(txtGia.getText().isEmpty()){
-                      JOptionPane.showMessageDialog(this, "vui lòng điền Giá của bàn");
-                      return;
-       }
-       Ban ban = new Ban( gia, TrangThai);
-       int ketqua = BanDAO.createBan(ban);
-       if(ketqua == 1){
-       JOptionPane.showMessageDialog(this, "Thêm Thành Công");
-       this.readallBan();
-       buttonGroup1.clearSelection();
-       txtGia.setText("");
-       }
-       else{
-        JOptionPane.showMessageDialog(this, "Thêm Thất Bại");
-       }
+        boolean TrangThai = rdoBanTrong.isSelected();
+        double gia = Double.parseDouble(txtGia.getText());
+        if (!rdoBanSD.isSelected() && !rdoBanTrong.isSelected()) {
+            JOptionPane.showMessageDialog(this, "vui lòng điền trạng thái của bàn");
+            return;
+        }
+        if (txtGia.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "vui lòng điền Giá của bàn");
+            return;
+        }
+        Ban ban = new Ban(gia, TrangThai);
+        int ketqua = BanDAO.createBan(ban);
+        if (ketqua == 1) {
+            JOptionPane.showMessageDialog(this, "Thêm Thành Công");
+            this.readallBan();
+            buttonGroup1.clearSelection();
+            txtGia.setText("");
+        } else {
+            JOptionPane.showMessageDialog(this, "Thêm Thất Bại");
+        }
     }//GEN-LAST:event_btnThemActionPerformed
 
     private void tblkhachangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblkhachangMouseClicked
@@ -194,28 +222,63 @@ public class ThemBanJDialog extends javax.swing.JDialog {
         String Gia = tblkhachang.getValueAt(sohang, 2).toString();
         String TrangThai = tblkhachang.getValueAt(sohang, 1).toString();
         txtGia.setText(Gia);
-        if(TrangThai.equals("Bàn Trống")){
-        rdoBanTrong.setSelected(true);
-     }else{
-        rdoBanSD.setSelected(true);
+        if (TrangThai.equals("Bàn Trống")) {
+            rdoBanTrong.setSelected(true);
+        } else {
+            rdoBanSD.setSelected(true);
         }
     }//GEN-LAST:event_tblkhachangMouseClicked
 
     private void btnXoaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnXoaActionPerformed
-         int sohang = tblkhachang.getSelectedRow();
-         int id =Integer.parseInt(tblkhachang.getValueAt(sohang,0).toString()); 
-         Ban b = new Ban();
-        b.setID(id);
-         int ketqua = BanDAO.deleteBan(id);
-         if(ketqua == 1 && rdoBanTrong.isSelected()){
-         JOptionPane.showMessageDialog(this, "xóa thành công");
-         this.readallBan();
-          buttonGroup1.clearSelection();
-       txtGia.setText("");
-         }else{
-         
-             JOptionPane.showMessageDialog(this, " Xóa Thất Bại");}
+        int sohang = tblkhachang.getSelectedRow();
+        int id = Integer.parseInt(tblkhachang.getValueAt(sohang, 0).toString());
+        Ban b = BanDAO.getBanByID1(id);
+        System.out.println("id bàn là: " + id);
+        if (!b.isTrangThai()) {
+            JOptionPane.showMessageDialog(this, "bàn đang có người chơi không thể đóng");
+            return;
+        }
+        
+        banPanel.dongBanTheoID(id);
+
+       
+
     }//GEN-LAST:event_btnXoaActionPerformed
+
+    private void btnSuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuaActionPerformed
+        double Gia = Double.parseDouble(txtGia.getText());
+        if (Gia < 0) {
+            JOptionPane.showMessageDialog(this, "giá bàn không đúng vui lòng nhập lại");
+        }
+        if (rdoBanSD.isSelected()) {
+            JOptionPane.showMessageDialog(this, "bàn đang được sử dụng không thể thay đổi giá");
+            return;
+        }
+        int sohang = tblkhachang.getSelectedRow();
+
+        int ID = Integer.parseInt(tblkhachang.getValueAt(sohang, 0).toString());
+
+        System.out.println("Giá" + Gia + "Id Bàn" + ID);
+        int ketqua = BanDAO.UpDateGia(Gia, ID);
+        if (ketqua > 0) {
+            JOptionPane.showMessageDialog(this, "sửa thành công");
+            this.readallBan();
+        }
+    }//GEN-LAST:event_btnSuaActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+       int sohang = tblkhachang.getSelectedRow();
+        int id = Integer.parseInt(tblkhachang.getValueAt(sohang, 0).toString());
+        Ban b = new Ban();
+        //b.setID(id);
+        System.out.println("id bàn là: " + id);
+        if (b.isTrangThai()) {
+            JOptionPane.showMessageDialog(this, "bàn đang đang mở");
+            return;
+        }
+        
+        banPanel.moBanTheoID(id);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -247,7 +310,7 @@ public class ThemBanJDialog extends javax.swing.JDialog {
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                ThemBanJDialog dialog = new ThemBanJDialog(new javax.swing.JFrame(), true);
+                ThemBanJDialog dialog = new ThemBanJDialog(new javax.swing.JFrame(), true, new BanJPanel());
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
@@ -260,9 +323,11 @@ public class ThemBanJDialog extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSua;
     private javax.swing.JButton btnThem;
     private javax.swing.JButton btnXoa;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

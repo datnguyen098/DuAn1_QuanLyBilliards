@@ -110,7 +110,6 @@ public class HoaDonJPanel extends javax.swing.JPanel {
 
         jLabel4.setText("Từ Ngày:");
 
-        jButton1.setBackground(new java.awt.Color(255, 153, 0));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton1.setText("Tìm Kiếm");
         jButton1.addActionListener(new java.awt.event.ActionListener() {

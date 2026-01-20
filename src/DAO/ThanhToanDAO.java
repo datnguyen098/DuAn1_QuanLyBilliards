@@ -67,7 +67,7 @@ public class ThanhToanDAO {
                 Float Gia = rs.getFloat("Gia");
                 int SoLuong = rs.getInt("SoLuong");
                 boolean TrangThai = rs.getBoolean("TrangThai");
-                DichVu dichVu = new DichVu(id,TenDichVu, Gia, SoLuong, TrangThai);
+                DichVu dichVu = new DichVu(id, TenDichVu, Gia, SoLuong, TrangThai);
                 dichVulst.add(dichVu);
             }
             return dichVulst;
@@ -140,21 +140,33 @@ public class ThanhToanDAO {
     }
 
     public double TinhTienBan(Timestamp GioBatDau, Timestamp GioKetThuc, double giaBan) {
-    double tien = 0;
-    String sql = "SELECT dbo.fn_TinhTienBida(?, ?, ?)";
-    try (Connection con = KetNoiDB.getConnectDB(); 
-         PreparedStatement ps = con.prepareStatement(sql)) {
-        ps.setTimestamp(1, GioBatDau);
-        ps.setTimestamp(2, GioKetThuc);
-        ps.setDouble(3, giaBan);
-        ResultSet rs = ps.executeQuery();
-        if (rs.next()) {
-            tien = rs.getDouble(1);
+        double tien = 0;
+        String sql = "SELECT dbo.fn_TinhTienBida(?, ?, ?)";
+        try (Connection con = KetNoiDB.getConnectDB(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setTimestamp(1, GioBatDau);
+            ps.setTimestamp(2, GioKetThuc);
+            ps.setDouble(3, giaBan);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                tien = rs.getDouble(1);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        e.printStackTrace();
+        return tien;
     }
-    return tien;
-}
 
+    public static int UpdateTenKhachHang(String TenKhachHang, int ID, int IDBan) {
+        String sql = "UPDATE dbo.HoaDon SET TenKhachHang = ? WHERE ID = ? AND IDBan = ?";
+        try  (Connection con = KetNoiDB.getConnectDB(); PreparedStatement ps = con.prepareStatement(sql)){
+           ps.setString(1, TenKhachHang);
+           ps.setInt(2, ID);
+           ps.setInt(3, IDBan);
+           int ketqua = ps.executeUpdate();
+           return ketqua;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
 }

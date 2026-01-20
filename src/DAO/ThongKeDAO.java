@@ -8,6 +8,7 @@ import Entity.DichVu;
 import Entity.ThongKeBan;
 import Entity.ThongKeDichVu;
 import Entity.ThongKeKhachHang;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.sql.*;
 import java.util.ArrayList;
@@ -38,8 +39,8 @@ public class ThongKeDAO {
         }
     }
 
-    public static double getDoanhThu(Date TuNgay, Date DenNgay) {
-        double tong = 0;
+    public static BigDecimal getDoanhThu(Date TuNgay, Date DenNgay) {
+        BigDecimal tong = BigDecimal.ZERO;
         String sql = "SELECT SUM(TongTien) FROM HoaDon WHERE NgayTao BETWEEN ? AND ?";
         try (Connection con = KetNoiDB.getConnectDB(); PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -48,12 +49,13 @@ public class ThongKeDAO {
 
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                tong = rs.getDouble(1);
+               tong = rs.getBigDecimal(1);
+              // return tong;
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return tong;
+        return tong ;
     }
 
     public static List<ThongKeDichVu> ThongKeDichVu(Date TuNgay, Date DenNgay) {
@@ -83,11 +85,11 @@ public class ThongKeDAO {
 
     public static List<ThongKeKhachHang> ThongKeKhachHang(Date TuNgay, Date DenNgay) {
         List<ThongKeKhachHang> Khachhanglst = new ArrayList<>();
-        String sql = "SELECT kh.TenKhachHang, COUNT(*) AS SoLuongHoaDon\n"
+        String sql = "SELECT hd.TenKhachHang, COUNT(*) AS SoLuongHoaDon\n"
                 + "FROM HoaDon hd\n"
                 + "JOIN KhachHang kh ON hd.IDKhachHang = kh.ID\n"
                 + "WHERE hd.NgayTao BETWEEN ? AND ?\n"
-                + "GROUP BY hd.IDKhachHang, kh.TenKhachHang\n"
+                + "GROUP BY hd.IDKhachHang, hd.TenKhachHang\n"
                 + "ORDER BY SoLuongHoaDon DESC;";
         try (Connection con = KetNoiDB.getConnectDB(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setDate(1, new java.sql.Date(TuNgay.getTime()));

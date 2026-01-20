@@ -29,7 +29,7 @@ public class DichVuJDialog extends javax.swing.JDialog {
                     dichVu.getTenDichVu(),
                     dichVu.getGia(),
                     dichVu.getSoLuong(),
-                    dichVu.isTrangThai() ? "còn" : "Hết"
+                    dichVu.isTrangThai() ? "Còn" : "Hết"
                 });
             }
         }
@@ -391,7 +391,7 @@ public class DichVuJDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_btnXoaActionPerformed
 
     private void btnLamMoiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLamMoiActionPerformed
-        // TODO add your handling code here:
+        // TODO add your handling code here
     }//GEN-LAST:event_btnLamMoiActionPerformed
 
     private void tblBangDVMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBangDVMouseClicked
@@ -400,6 +400,12 @@ public class DichVuJDialog extends javax.swing.JDialog {
         String TenDichVuChon = tblBangDV.getValueAt(chonHang, 0).toString();
         double GiaChon = Double.parseDouble(tblBangDV.getValueAt(chonHang, 1).toString());
         int SoLuongChon = Integer.parseInt(tblBangDV.getValueAt(chonHang, 2).toString());
+        String TrangThai = tblBangDV.getValueAt(chonHang, 3).toString();
+        if(TrangThai.equals("Còn")){
+        rdoCB.setSelected(true);
+                }else{
+             rdoNB.setSelected(true);
+        }
         txtTDV.setText(TenDichVuChon);
         txtGia.setText(String.valueOf(GiaChon));
         txtSL.setText(String.valueOf(SoLuongChon));

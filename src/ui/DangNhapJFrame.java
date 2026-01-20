@@ -18,7 +18,7 @@ public class DangNhapJFrame extends javax.swing.JFrame {
         getContentPane().setBackground(Blue);
 //yourButton.setBackground(techBlue);
         setLocationRelativeTo(null);
-        txtTenDangNhap.setText("admin");
+      txtTenDangNhap.setText("admin");
         pwdMatKhau.setText("admin123");
     }
 

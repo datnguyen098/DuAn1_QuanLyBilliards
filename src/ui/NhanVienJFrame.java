@@ -258,10 +258,10 @@ public class NhanVienJFrame extends javax.swing.JFrame {
                         .addGap(69, 69, 69)
                         .addComponent(btnXoa, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(59, 59, 59)
-                        .addComponent(btnLamMoi, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(67, 67, 67)
+                        .addComponent(btnLamMoi, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(71, 71, 71)
                         .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(107, Short.MAX_VALUE))
+                .addContainerGap(94, Short.MAX_VALUE))
             .addComponent(jScrollPane1)
         );
         layout.setVerticalGroup(
@@ -342,7 +342,14 @@ public class NhanVienJFrame extends javax.swing.JFrame {
         boolean gioiTinh = rdoNam.isSelected();
         Date ngaySinh = dteNS.getDate();
         String sdt = txtSDT.getText();
-
+Date NgayTao =  dteNS.getDate();
+        
+        Date today = new Date();
+        if(NgayTao.after(today)){
+        JOptionPane.showMessageDialog(this, "vui lòng nhập lại ngày sinh không được là tương lai");
+        dteNS.setDate(null);
+        return;
+        }
         NhanVien nv = new NhanVien(TenNhanVien, TenDangNhap, Mk, gioiTinh, ngaySinh, VaiTro, sdt);
         int ketQua = NhanVienDAO.updateNhanVien(nv);
         if (ketQua > 0) {
@@ -378,6 +385,14 @@ public class NhanVienJFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "vui lòng điền đầy đủ thông tin");
             return;
             }
+            Date NgayTao =  dteNS.getDate();
+        
+        Date today = new Date();
+        if(NgayTao.after(today)){
+        JOptionPane.showMessageDialog(this, "vui lòng nhập lại ngày sinh không được là tương lai");
+        dteNS.setDate(null);
+        return;
+        }
            NhanVien nv = new NhanVien(WIDTH, TenNhanVien, TenDangNhap, MatKhau, GioiTinh, NgaySinh, VaiTro, SoDienThoai);
            int KetQua = NhanVienDAO.createNhanVien(nv);
            if (KetQua == 1) {

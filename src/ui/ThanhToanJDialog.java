@@ -1,4 +1,5 @@
 package ui;
+
 import DAO.BanDAO;
 import DAO.ChiTietHoaDonDAO;
 import DAO.DichVuDAO;
@@ -39,13 +40,13 @@ import javax.swing.Timer;
 import java.sql.Timestamp;
 import java.util.Random;
 
-
 public class ThanhToanJDialog extends javax.swing.JDialog {
 
     private int IDBan;
     private static List<Ban> Banlst;
     //private int gio = 0, phut = 0, giay = 0;
     private Timer timer;
+
     //private static int IdHD;
     public ThanhToanJDialog(java.awt.Frame parent, boolean modal, int IDBan) {
         super(parent, modal);
@@ -63,8 +64,6 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         readHoaDon(IDBan);
         txtTongGioChoi.setEditable(false);
     }
-
-
 
     public void loadLoaiDichVu() {
         List<String> loadLoaiDVlst = ThanhToanDAO.loadLoaiDichVu();
@@ -118,7 +117,7 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         String formattedGioBatDau = gioBatDau.format(formatter);
         txtGiobatDau.setText(formattedGioBatDau);  // Gán chuỗi đã định dạng vào JTextField
 // Lấy thời gian hiện tại làm GioKetThuc
-       // LocalDateTime gioKetThuc = LocalDateTime.now();
+        // LocalDateTime gioKetThuc = LocalDateTime.now();
 
         // Tính tổng giờ chơi
         timer = new Timer(1000, new ActionListener() {
@@ -483,7 +482,7 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
             }
         });
 
-        btnThanhToan.setText("Thanh Toán");
+        btnThanhToan.setText("Thanh Toán và In Hóa Đơn");
         btnThanhToan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnThanhToanActionPerformed(evt);
@@ -495,33 +494,38 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel6)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(21, 21, 21)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtTenKhachHang, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 186, Short.MAX_VALUE)
-                    .addComponent(txtTongGioChoi, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtNgayTao, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtNguoitao)
-                    .addComponent(txtBan)
-                    .addComponent(txtGiobatDau)
-                    .addComponent(txtGioKetThuc)
-                    .addComponent(txtTongTien))
-                .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnKetThuc, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnThanhToan)
-                .addGap(39, 39, 39))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(21, 21, 21))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnKetThuc, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36)))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(btnThanhToan)
+                        .addGap(21, 21, 21))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtTenKhachHang, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtTongGioChoi, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtNgayTao, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(txtNguoitao)
+                            .addComponent(txtBan)
+                            .addComponent(txtGiobatDau)
+                            .addComponent(txtGioKetThuc)
+                            .addComponent(txtTongTien))
+                        .addContainerGap())))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -673,7 +677,12 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
 //          
 //          this.readCTHD(IDHD);
 //       }
-
+// update tenKhachHang
+        String TenKhachHang = txtTenKhachHang.getText();
+        int ketqua4 = ThanhToanDAO.UpdateTenKhachHang(TenKhachHang, IDHD, IDBan);
+        if (ketqua4 > 0) {
+            System.out.println("thêm tên khách hàng thành công");
+        }
     }//GEN-LAST:event_btnKetThucActionPerformed
 
     private void cboLoaiDichVuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboLoaiDichVuActionPerformed
@@ -701,10 +710,14 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_btnTimKiemActionPerformed
 
     private void btnThanhToanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnThanhToanActionPerformed
-
+        
         double TongTien = Double.parseDouble(txtTongTien.getText());
         String GioBatDau = txtGiobatDau.getText();  // ví dụ: "2025-08-01 14:30:00"
         String GioKetThuc = txtGioKetThuc.getText();
+         if (GioKetThuc.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Vui lòng nhấn nút 'Kết Thúc' trước khi thanh toán!");
+            return;
+        }
 // Format đúng với chuỗi GioBatDau
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         LocalDateTime gioBatDau = LocalDateTime.parse(GioBatDau, formatter);
@@ -717,7 +730,10 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         int totalHours = (int) (totalSeconds / 3600);  // Chuyển đổi sang giờ (1 giờ = 3600 giây)
         int minutes = (int) (totalSeconds % 3600) / 60; // tính số phút chơi
         int seconds = (int) totalSeconds % 60;// tính số giây
-
+        if(GioKetThuc == null){
+        JOptionPane.showMessageDialog(this, "bấm kết thúc để thanh toán");
+        return;
+        }
         //  lưu dưới dạng chuỗi hh:mm:ss
         String thoiGianChoi = String.format("%02d:%02d:%02d", totalHours, minutes, seconds);
         java.sql.Time time = java.sql.Time.valueOf(thoiGianChoi);
@@ -729,10 +745,7 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         hoaDon = ThanhToanDAO.readHoaDon(IDBan);
         int IDHD = hoaDon.getId();
         HoaDon hoadon = new HoaDon(IDHD, gioKetThuc, time, TongTien, IDBan);
-        if (txtGioKetThuc.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Vui lòng nhấn nút 'Kết Thúc' trước khi thanh toán!");
-            return;
-        }
+       
 
         int ketqua = HoaDonDAO.UpdateHD(hoadon);
         int ketqua1 = BanDAO.UpdateTrangThai(IDBan);
@@ -756,8 +769,8 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
     }//GEN-LAST:event_tblbangKHMouseClicked
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-//      KhachHangJDialog khachHang = new KhachHangJDialog(this, rootPaneCheckingEnabled);
-//      khachHang.setVisible(true);
+ KhachHangJDialog khachHang = new KhachHangJDialog(new javax.swing.JFrame(), true);
+ khachHang.setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void tblBangDVMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBangDVMouseClicked
@@ -768,6 +781,10 @@ public class ThanhToanJDialog extends javax.swing.JDialog {
         double Gia = Double.parseDouble(tblBangDV.getValueAt(soHang, 2).toString());
         int SoLuong = Integer.parseInt(tblBangDV.getValueAt(soHang, 3).toString());
         String nhap = JOptionPane.showInputDialog("vui lòng nhập số lượng");
+        if (nhap == null) {
+            JOptionPane.showMessageDialog(null, "Bạn đã hủy nhập!");
+            return;
+        }
         int SoLuongNhap = Integer.parseInt(nhap);
         if (SoLuongNhap > SoLuong) {
             JOptionPane.showMessageDialog(this, "số lượng bạn nhập vượt quá số lượng trong kho vui lòng liên hệ quản lý");

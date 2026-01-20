@@ -7,6 +7,7 @@ package ui;
 import DAO.BanDAO;
 import DAO.HoaDonDAO;
 import Entity.Ban;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -22,6 +23,8 @@ public class ChuyenBanJDialog extends javax.swing.JDialog {
      */
     public ChuyenBanJDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
+        Color Blue = Color.decode("#3ABEF9");
+        getContentPane().setBackground(Blue);
         initComponents();
         Readban();
     }
